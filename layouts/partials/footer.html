@@ -1,3 +1,9 @@
 <footer class="site-footer">
-  <p>&copy; {{ now.Year }} {{ site.Params.author }}{{ with site.Home.OutputFormats.Get "rss" }} &middot; <a href="{{ .RelPermalink }}">RSS</a>{{ end }}</p>
+  <p>
+    &copy; {{ now.Year }} {{ site.Params.author }}
+    &middot; <a href="https://github.com/dcchambers" rel="me noopener" target="_blank">GitHub</a>
+    &middot; <a href="https://x.com/DakotaChambers" rel="me noopener" target="_blank">Twitter</a>
+    &middot; <a href="https://www.linkedin.com/in/dakota-chambers/" rel="me noopener" target="_blank">LinkedIn</a>
+    {{- with site.Home.OutputFormats.Get "rss" }} &middot; <a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
+  </p>
 </footer>
