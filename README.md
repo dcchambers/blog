@@ -26,11 +26,26 @@ hugo
 
 - Output is written to `public/`.
 
-**Create a new post**
+## Content
+
+**Creating a new post**
+
+There are four post types:
 
 ```sh
 hugo new content articles/my-post.md
 hugo new content essays/my-essay.md
 hugo new content field-notes/my-note.md
 hugo new content links/my-link.md
+```
+
+**Highlight/star a post**
+
+Add `pinned = true` to a post's front matter to pin it to the top of post lists with a star (☆). Remove it or set `pinned = false` to unpin.
+
+```toml
++++
+title = 'My Post'
+pinned = true
++++
 ```
