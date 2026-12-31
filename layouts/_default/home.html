@@ -2,7 +2,7 @@
   <section class="home-intro">
     {{ .Content }}
   </section>
-  {{ $sections := slice "articles" "essays" "field-notes" "links" }}
+  {{ $sections := slice "essays" "articles" "field-notes" "links" }}
   {{ $limit := site.Params.homePostLimit | default 10 }}
   {{ range $sections }}
     {{ $section := site.GetPage (printf "/%s" .) }}
@@ -11,14 +11,12 @@
       {{ if gt $limit 0 }}
         {{ $posts = first $limit $posts }}
       {{ end }}
-      <section class="home-section">
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        {{ with $posts }}
+      {{ with $posts }}
+        <section class="home-section">
+          <h2><a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a></h2>
           {{ partial "post-list.html" (dict "pages" . "hideType" true) }}
-        {{ else }}
-          <p class="empty">No posts yet.</p>
-        {{ end }}
-      </section>
+        </section>
+      {{ end }}
     {{ end }}
   {{ end }}
   {{ with site.GetPage "/everything" }}
