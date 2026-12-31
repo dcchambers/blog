@@ -53,9 +53,7 @@ body {
 
 a {
   color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
 
 a:hover { color: var(--link-hover); }
@@ -78,8 +76,6 @@ h3 { font-size: 1.25rem; }
   font-weight: 400;
   font-size: 2rem;
   font-style: italic;
-  text-decoration: none;
-  color: var(--text);
 }
 
 .site-nav { margin-top: 0.5rem; }
@@ -93,21 +89,14 @@ h3 { font-size: 1.25rem; }
   padding: 0;
 }
 
-.site-nav a {
-  text-decoration: none;
-  color: var(--link);
-}
-
-.site-nav a:hover,
-.site-nav a.active { color: var(--pine); text-decoration: underline; }
+.site-nav a.active { font-weight: 500; }
 
 .home-intro { margin-bottom: 2rem; }
 .home-intro p { margin: 0 0 0.5rem; }
 
 .home-section { margin-bottom: 1.75rem; }
 .home-section h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
-.home-section h2 a { color: var(--text); text-decoration: none; }
-.home-section h2 a:hover { color: var(--pine); text-decoration: underline; }
+.home-section h2 a { font-family: inherit; }
 .empty { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
 .see-everything { margin: 1rem 0 0; font-size: 0.9rem; }
 
@@ -135,15 +124,7 @@ h3 { font-size: 1.25rem; }
   font-size: 0.9rem;
 }
 
-.post-list .post-title a {
-  text-decoration: none;
-  color: var(--text);
-}
-
-.post-list .post-title a:hover {
-  text-decoration: underline;
-  color: var(--link-hover);
-}
+.post-list .post-title a { text-underline-offset: 1px; }
 
 .post-type {
   color: var(--text-muted);
@@ -213,8 +194,7 @@ h3 { font-size: 1.25rem; }
   margin-bottom: 1.25rem;
 }
 
-.breadcrumbs a { color: var(--text-muted); text-decoration: none; }
-.breadcrumbs a:hover { color: var(--link-hover); text-decoration: underline; }
+.breadcrumbs a { font-size: 0.85rem; }
 .breadcrumbs span[aria-hidden] { margin: 0 0.25rem; }
 
 .content { margin-top: 1rem; }
@@ -327,8 +307,7 @@ h3 { font-size: 1.25rem; }
 
 .sitemap-section { margin-bottom: 1.75rem; }
 .sitemap-section h2 { margin: 0 0 0.35rem; font-size: 1.35rem; }
-.sitemap-section h2 a { color: var(--text); text-decoration: none; }
-.sitemap-section h2 a:hover { color: var(--pine); text-decoration: underline; }
+.sitemap-section h2 a { font-family: inherit; }
 
 .page-links {
   list-style: none;
