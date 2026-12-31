@@ -7,3 +7,36 @@
     {{- with site.Home.OutputFormats.Get "rss" }} &middot; <a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
   </p>
 </footer>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.theme-toggle button');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function updateButtons(value) {
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.themeValue === value ? 'true' : 'false');
+      });
+    }
+
+    function apply(value) {
+      localStorage.setItem('theme', value);
+      var dark = value === 'dark' || (value === 'system' && media.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePref = value;
+      updateButtons(value);
+    }
+
+    updateButtons(localStorage.getItem('theme') || 'light');
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        apply(button.dataset.themeValue);
+      });
+    });
+
+    media.addEventListener('change', function () {
+      var pref = localStorage.getItem('theme') || 'light';
+      if (pref === 'system') apply('system');
+    });
+  })();
+</script>
