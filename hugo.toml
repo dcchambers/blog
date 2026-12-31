@@ -1,26 +1,26 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://chambers.io/'
 locale = 'en-us'
-title = 'Dakota Chambers'
+title = 'chambers.io'
 
 [params]
   author = 'Dakota Chambers'
-  description = ''
+  description = 'A blog about technology.'
+  homePostLimit = 10 # max posts per section on the home page (0 = all)
 
 [taxonomies]
   tag = 'tags'
 
 [[menus.main]]
-  name = 'Posts'
-  pageRef = '/posts'
+  name = 'About'
+  pageRef = '/about'
   weight = 10
 
 [[menus.main]]
-  name = 'Tags'
-  pageRef = '/tags'
+  name = 'Now'
+  pageRef = '/now'
   weight = 20
 
 [markup.highlight]
-  style = 'github-dark'
   noClasses = false
 
 [outputs]

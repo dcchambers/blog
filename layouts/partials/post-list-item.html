@@ -1,0 +1,20 @@
+{{ $page := .page }}
+{{ $isLink := and (eq $page.Section "links") $page.Params.link_url }}
+<li>
+  <article>
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
+    <span class="post-title">
+      {{- if .pinned }}<span class="pin" title="Pinned" aria-label="Pinned">&#9734;</span> {{ end -}}
+      <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+      {{- if $isLink }}
+        <a class="direct-link" href="{{ $page.Params.link_url }}" rel="noopener" target="_blank" title="Direct link" aria-label="Direct link: {{ $page.Title }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </a>
+      {{- end }}
+      {{- if not .hideType }}<span class="post-type">{{ partial "post-type.html" $page }}</span>{{ end -}}
+    </span>
+  </article>
+</li>

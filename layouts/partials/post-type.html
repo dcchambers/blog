@@ -1,0 +1,2 @@
+{{- $labels := dict "essays" "Essay" "articles" "Article" "field-notes" "Field Note" "links" "Link" -}}
+{{- return (index $labels .Section | default .Section) -}}

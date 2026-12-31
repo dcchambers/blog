@@ -1,8 +1,12 @@
 <header class="site-header">
   <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  <nav>
-    {{ range site.Menus.main }}
-      <a href="{{ .URL }}">{{ .Name }}</a>
-    {{ end }}
-  </nav>
+  {{ with site.Menus.main }}
+    <nav class="site-nav">
+      <ul>
+        {{ range . }}
+          <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent .Menu . }} class="active"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+  {{ end }}
 </header>

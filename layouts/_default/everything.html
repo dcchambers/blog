@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ $sections := slice "essays" "articles" "field-notes" "links" }}
+  {{ $posts := where site.RegularPages "Section" "in" $sections }}
+  {{ $years := slice }}
+  {{ range $posts }}
+    {{ $years = $years | append (string .Date.Year) }}
+  {{ end }}
+  {{ range sort (uniq $years) "value" "desc" }}
+    {{ $year := . }}
+    <section class="archive-year">
+      <h2>{{ $year }}</h2>
+      {{ $yearPosts := where $posts "Date.Year" (int $year) }}
+      {{ partial "post-list.html" (dict "pages" $yearPosts.ByDate.Reverse) }}
+    </section>
+  {{ end }}
+{{ end }}

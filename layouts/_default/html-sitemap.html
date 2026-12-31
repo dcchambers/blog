@@ -1,0 +1,43 @@
+{{ define "main" }}
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+
+  {{ range sort site.Sections "Title" }}
+    <section class="sitemap-section">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ $posts := .Pages.ByDate.Reverse }}
+      {{ with $posts }}
+        {{ partial "post-list.html" (dict "pages" . "hideType" true) }}
+      {{ else }}
+        <p class="empty">No posts yet.</p>
+      {{ end }}
+    </section>
+  {{ end }}
+
+  <section class="sitemap-section">
+    <h2>Pages</h2>
+    <ul class="page-links">
+      {{ range where site.RegularPages "Section" "" }}
+        {{ if ne .Permalink $.Permalink }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+
+  {{ with site.Taxonomies.tags }}
+    <section class="sitemap-section">
+      <h2><a href="{{ "tags/" | relURL }}">Tags</a></h2>
+      <ul class="page-links">
+        {{ range .ByCount }}
+          <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">({{ .Count }})</span></li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+
+  <p class="see-everything">XML sitemap: <a href="{{ "sitemap.xml" | relURL }}">/sitemap.xml</a></p>
+{{ end }}

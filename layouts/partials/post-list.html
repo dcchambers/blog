@@ -1,0 +1,12 @@
+{{- $pages := .pages -}}
+{{- $hideType := .hideType | default false -}}
+{{- $pinned := where $pages "Params.pinned" true -}}
+{{- $regular := where $pages "Params.pinned" "!=" true -}}
+<ul class="post-list">
+  {{- range $pinned }}
+    {{ partial "post-list-item.html" (dict "page" . "pinned" true "hideType" $hideType) }}
+  {{- end }}
+  {{- range $regular }}
+    {{ partial "post-list-item.html" (dict "page" . "pinned" false "hideType" $hideType) }}
+  {{- end }}
+</ul>

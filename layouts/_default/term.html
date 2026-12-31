@@ -1,10 +1,10 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ range .Pages }}
-    <article class="post-summary">
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      <p>{{ .Summary }}</p>
-    </article>
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ $posts := .Pages.ByDate.Reverse }}
+  {{ with $posts }}
+    {{ partial "post-list.html" (dict "pages" .) }}
   {{ end }}
 {{ end }}

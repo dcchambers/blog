@@ -1,6 +1,6 @@
 # Blog
 
-A blog rewrite, from Ruby to Go with a brand new design.
+A blog rewrite, from Ruby (Jekyll) to Go (Hugo) with a new design.
 
 Old repo: https://github.com/dcchambers/dcchambers.github.io
 
@@ -29,5 +29,8 @@ hugo
 **Create a new post**
 
 ```sh
-hugo new content posts/my-post.md
+hugo new content articles/my-post.md
+hugo new content essays/my-essay.md
+hugo new content field-notes/my-note.md
+hugo new content links/my-link.md
 ```

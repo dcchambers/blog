@@ -1,8 +1,11 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  <ul class="tags">
-    {{ range .Pages }}
-      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }} ({{ len .Pages }})</a></li>
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <ul class="term-list">
+    {{ range .Pages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <span class="count">({{ len .Pages }})</span></li>
     {{ end }}
   </ul>
 {{ end }}
