@@ -6,7 +6,7 @@ Old repo: https://github.com/dcchambers/dcchambers.github.io
 
 ## Local Development
 
-**Install Hugo (managed with [Mise](https://mise.jdx.dev/))**
+**Install Hugo (via [Mise](https://mise.jdx.dev/))**
 
 ```sh
 mise install
