@@ -1,0 +1,30 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Dakota Chambers'
+
+[params]
+  author = 'Dakota Chambers'
+  description = ''
+
+[taxonomies]
+  tag = 'tags'
+
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 10
+
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 20
+
+[markup.highlight]
+  style = 'github-dark'
+  noClasses = false
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html', 'rss']
+  taxonomy = ['html', 'rss']
+  term = ['html', 'rss']

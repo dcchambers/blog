@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h1>Posts</h1>
+  {{ range site.RegularPages.ByDate.Reverse }}
+    <article class="post-summary">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <p>{{ .Summary }}</p>
+    </article>
+  {{ end }}
+{{ end }}
