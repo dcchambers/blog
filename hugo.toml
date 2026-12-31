@@ -16,6 +16,11 @@ title = 'chambers.io'
   weight = 10
 
 [[menus.main]]
+  name = 'Books'
+  pageRef = '/books'
+  weight = 15
+
+[[menus.main]]
   name = 'Now'
   pageRef = '/now'
   weight = 20
