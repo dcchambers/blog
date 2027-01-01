@@ -236,6 +236,17 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]:hover { color:
   margin-left: 0;
 }
 
+.post-updated {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.post-updated time {
+  color: inherit;
+  font-size: inherit;
+}
+
 .link-url {
   margin: 1rem 0;
   padding: 0.5rem 0.75rem;
