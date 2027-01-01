@@ -1,7 +1,7 @@
 +++
 date = '2027-01-01T10:54:42-06:00'
 date_last_updated = ''
-draft = true
+draft = false
 title = 'New Year, New Blog'
 tags = []
 pinned = true
