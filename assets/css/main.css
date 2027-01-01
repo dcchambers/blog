@@ -404,6 +404,26 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]:hover { color:
   font-size: 0.85rem;
 }
 
+.site-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.footer-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.15em;
+}
+
+.footer-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
 .skip-link {
   position: absolute;
   top: -100%;
