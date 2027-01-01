@@ -24,6 +24,7 @@ Huge, a static site generator built with Go, just made sense.
 And here we are!
 A brand new repo (https://github.com/dcchambers/blog) and a brand new blog.
 I have not yet imported all old content - and I likely will not.
+The old site is archived and available at https://dcchambers.github.io
 
 I have spent the entire last year being amazed by how the practice of software engineering has changed thanks to agentic coding tools and AI.
 The vast majority of my writing on the old site was from the pre-AI era.
