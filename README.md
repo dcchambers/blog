@@ -6,8 +6,9 @@ My website.
 
 Dependencies:
 - [Go](https://go.dev/)
-- [Mise](https://mise.jdx.dev/) - To install Hugo
+- [Mise](https://mise.jdx.dev/) - To install Hugo and Just
 - [Just](https://github.com/casey/just) - Task runner (Make replacement)
+  - bash, curl, jq
 
 **Install Hugo (via [Mise](https://mise.jdx.dev/))**
 

@@ -1,0 +1,24 @@
+name: Sync Now page to omg.lol
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/now.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: now-sync
+  cancel-in-progress: false
+
+jobs:
+  now-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/now-sync.sh
+        env:
+          OMG_KEY: ${{ secrets.OMG_KEY }}

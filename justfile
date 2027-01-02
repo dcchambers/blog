@@ -61,3 +61,7 @@ now-commit:
     else
       echo "Committed without pushing."
     fi
+
+# Sync the Now page to dakota.omg.lol (requires OMG_KEY)
+now-sync:
+    @./scripts/now-sync.sh
