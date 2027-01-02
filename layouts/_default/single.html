@@ -1,36 +1,43 @@
 {{ define "main" }}
   {{ partial "breadcrumbs.html" . }}
-  <article class="post">
-    <header class="post-header">
-      <h1>{{ .Title }}</h1>
-      <p class="post-meta">
-        <span class="post-type">{{ partial "post-type.html" . }}</span>
-        {{ if not .Date.IsZero }}
-          &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-        {{ end }}
-      </p>
-      {{ if in (slice "essays" "articles" "field-notes" "links") .Section }}
+  {{ $isPost := in (slice "essays" "articles" "field-notes" "links") .Section }}
+  <article class="{{ if $isPost }}post{{ else }}page{{ end }}">
+    {{ if $isPost }}
+      <header class="post-header">
+        <h1>{{ .Title }}</h1>
+        <p class="post-meta">
+          <span class="post-type">{{ partial "post-type.html" . }}</span>
+          {{ if not .Date.IsZero }}
+            &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          {{ end }}
+        </p>
         {{ with .Params.date_last_updated }}
           {{ $updated := time . }}
           <p class="post-updated">Last Updated: <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "January 2, 2006" }}</time></p>
         {{ end }}
+      </header>
+      {{ if and (eq .Section "links") .Params.link_url }}
+        <p class="link-url">
+          <a href="{{ .Params.link_url }}" rel="noopener" target="_blank">{{ .Params.link_url }} &#8599;</a>
+        </p>
       {{ end }}
-    </header>
-    {{ if and (eq .Section "links") .Params.link_url }}
-      <p class="link-url">
-        <a href="{{ .Params.link_url }}" rel="noopener" target="_blank">{{ .Params.link_url }} &#8599;</a>
-      </p>
+    {{ else }}
+      <header class="page-header">
+        <h1>{{ .Title }}</h1>
+      </header>
     {{ end }}
     <div class="content">
       {{ .Content }}
     </div>
-    {{ with .GetTerms "tags" }}
-      <footer class="post-footer">
-        <span>Tagged:</span>
-        {{ range $i, $t := . }}
-          {{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>
-        {{ end }}
-      </footer>
+    {{ if $isPost }}
+      {{ with .GetTerms "tags" }}
+        <footer class="post-footer">
+          <span>Tagged:</span>
+          {{ range $i, $t := . }}
+            {{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>
+          {{ end }}
+        </footer>
+      {{ end }}
     {{ end }}
   </article>
 {{ end }}
