@@ -1,20 +1,20 @@
 +++
-title = 'Now'
+title = "What I'm Doing Right Now"
+date_last_updated = '2027-01-01'
+last_modified_location = 'Wisconsin'
 +++
 
-_Last updated on Friday, January 1, 2027 from Wisconsin._
+{{< now-updated >}}
 
 ## Currently
 
-- New year, new blog!
+- Ringing in the new year by launching my brand new blog, re-written in Hugo with a custom theme!
 
 ## Recently
 
 - I ran the 2026 Madison Marathon in November.
 
-## Reading
-
-### Currently Reading
+## Currently Reading
 
 - [Lonesome Dove](https://bookshop.org/p/books/lonesome-dove-a-novel-larry-mcmurtry/f986a0857f3eba28)
 - [The Indifferent Stars Above](https://bookshop.org/p/books/the-indifferent-stars-above-the-harrowing-saga-of-the-donner-party-daniel-james-brown/99ff7fee0c143e45?ean=9780061348112)
