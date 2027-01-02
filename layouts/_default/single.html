@@ -9,9 +9,11 @@
           &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
         {{ end }}
       </p>
-      {{ with .Params.date_last_updated }}
-        {{ $updated := time . }}
-        <p class="post-updated">Last Updated: <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "January 2, 2006" }}</time></p>
+      {{ if in (slice "essays" "articles" "field-notes" "links") .Section }}
+        {{ with .Params.date_last_updated }}
+          {{ $updated := time . }}
+          <p class="post-updated">Last Updated: <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "January 2, 2006" }}</time></p>
+        {{ end }}
       {{ end }}
     </header>
     {{ if and (eq .Section "links") .Params.link_url }}

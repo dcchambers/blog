@@ -1,0 +1,5 @@
+{{- $page := .Page -}}
+{{- with $page.Params.date_last_updated -}}
+  {{- $date := time . -}}
+  <p><em>Last updated on <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "Monday, January 2, 2006" }}</time>{{ with $page.Params.last_modified_location }} from {{ . }}{{ end }}.</em></p>
+{{- end -}}

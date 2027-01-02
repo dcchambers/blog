@@ -1,10 +1,13 @@
 # Blog
 
-A blog rewrite, from Ruby (Jekyll) to Go (Hugo) with a new design.
-
-Old repo: https://github.com/dcchambers/dcchambers.github.io
+My website.
 
 ## Local Development
+
+Dependencies:
+- [Go](https://go.dev/)
+- [Mise](https://mise.jdx.dev/) - To install Hugo
+- [Just](https://github.com/casey/just) - Task runner (Make replacement)
 
 **Install Hugo (via [Mise](https://mise.jdx.dev/))**
 
@@ -26,7 +29,17 @@ hugo
 
 - Output is written to `public/`.
 
-## Content
+## Git Hooks
+
+Enable the repo's hooks once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The `pre-commit` hook sets `date_last_updated` to the commit date in the front matter of any staged markdown file anywhere under `content/`.
+
+## Writing Content
 
 **Creating a new post**
 

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Update date_last_updated in staged markdown front matter to the commit date.
+set -eu
+
+today=$(date +%Y-%m-%d)
+
+git diff --cached --name-only --diff-filter=ACMR -- content |
+while IFS= read -r file; do
+  case "$file" in
+    content/*.md) ;;
+    *) continue ;;
+  esac
+  [ -f "$file" ] || continue
+
+  tmp=$(mktemp)
+  if awk -v today="$today" '
+    BEGIN { in_fm = 0; closed = 0; seen = 0; ok = 0 }
+    NR == 1 {
+      if ($0 ~ /^\+\+\+[[:space:]]*$/) { in_fm = 1; ok = 1; print; next }
+      exit 1
+    }
+    in_fm {
+      if ($0 ~ /^\+\+\+[[:space:]]*$/) {
+        if (!seen) { print "date_last_updated = \047" today "\047"; seen = 1 }
+        closed = 1; in_fm = 0; print; next
+      }
+      if ($0 ~ /^date_last_updated[[:space:]]*=/) {
+        print "date_last_updated = \047" today "\047"; seen = 1; next
+      }
+    }
+    { print }
+    END { if (!ok || !closed) exit 1 }
+  ' "$file" > "$tmp"; then
+    if ! cmp -s "$file" "$tmp"; then
+      cat "$tmp" > "$file"
+      git add -- "$file"
+    fi
+  else
+    echo "pre-commit: skipping $file (no TOML front matter)" >&2
+  fi
+  rm -f "$tmp"
+done
