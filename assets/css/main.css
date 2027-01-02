@@ -287,6 +287,15 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]:hover { color:
 
 .content img { max-width: 100%; height: auto; }
 
+.content img.about-headshot {
+  display: block;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 1rem;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .content blockquote {
   margin: 1rem 0;
   padding: 0.25rem 0 0.25rem 1rem;

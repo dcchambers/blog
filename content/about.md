@@ -1,6 +1,9 @@
 +++
 title = 'About'
+date_last_updated = '2027-01-01'
 +++
+
+{{< headshot >}}
 
 Hey there, I’m Dakota!
 
